@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Form</title>
+    <style>
+        p{
+            font-size: 12px;
+        color:black}
+        .correct{
+            color: green
+        }
+        .incorrect{color: red}
+    </style>
+</head>
+<body>
+    <form action="#">
+        <label for="name">Name:</label>
+        <input type="text" required id="name">
+        <label for="email">Email:</label>
+        <input type="email" required id="email">
+        <label for="password">Password:</label>
+        <input type="password" required id="password">
+        <button type="submit" id="submit">Submit</button>
+    </form>
+    <p id="passwordLength"></p>
+    <p id="criteria1"></p>
+    <p id="criteria2"></p>
+    <script>
+        const password= document.getElementById("password");
+
+        const submit=document.getElementById("submit");
+
+
+        let passwordLength=document.getElementById("passwordLength");
+        let passwordCriteria1=document.getElementById("criteria1");
+        let passwordCriteria2=document.getElementById("criteria2");
+
+        submit.addEventListener("click", function(){
+            window.location.replace('success.html');
+            ;}
+        )
+     
+        password.addEventListener('input', ()=>{
+            const length = password.value.length >= 6;  
+            const criteria1 = /[A-Z]/.test(password.value);
+            const criteria2 = /[!@#$%^&*(),.?":{}|<>]/.test(password.value);
+
+                passwordLength.classList.toggle("correct", length);
+                passwordLength.classList.toggle("incorrect", !length)
+                passwordCriteria1.classList.toggle("correct", criteria1);
+                passwordCriteria1.classList.toggle("incorrect", !criteria1);
+                passwordCriteria2.classList.toggle("correct", criteria2);
+                passwordCriteria2.classList.toggle("incorrect", !criteria2);
+
+                if(length && criteria1 && criteria2){
+                    submit.disabled = false;
+                }
+                else{
+                    submit.disabled = true;
+                }
+                passwordLength.textContent = length? "Password length is sufficient": "You need at least 6 characters for your password!";
+                passwordCriteria1.textContent = criteria1? "Password contains at least one uppercase letter": "Password does not contain an uppercase letter";
+                passwordCriteria2.textContent = criteria2? "Password contains at least one special character": "Password does not contain a special character";
+        })
+   
+    
+    
+            
+        
+    </script>
+</body>
+</html>
