@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students</title>
+    <style>
+        body{
+            background-color: #f0f0f0;
+        }
+        form{
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            width: 300px;
+        }
+        label{
+            display: inline-block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input{
+            padding: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button{
+            padding: 10px 15px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 4px;
+        }
+        button:hover{
+            background-color: #0056b3;
+        }
+        </style>
+</head>
+<body>
+    <form>
+        <label for="name">Name</label>
+        <input type="text" id="name"><br><br>
+        <label id="grade">Grade</label>
+        <input type="number" id="grade"><br><br>
+        <button id="push">Push Data</button>
+        <button id="pull">Pull Data</button>
+    </form>
+    
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script>
+
+// Firebase configuration
+const firebaseConfig = {
+    apiKey: "AIzaSyB2pOU0F8pSRZ_8IcCj_kPYd53EU6CAMqY", 
+    authDomain: "studentdatabase-14716.firebaseapp.com", 
+    projectId: "studentdatabase-14716", 
+    storageBucket: "studentdatabase-14716.firebasestorage.app", 
+    messagingSenderId: "723192551502", 
+    appId: "1:723192551502:web:8bfd1dd522d74e8aac4b1f"
+};
+
+// Connect to Firebase
+firebase.initializeApp(firebaseConfig);
+
+// Connect to Firestore
+const db = firebase.firestore();
+
+const push = document.getElementById('push');
+const pull = document.getElementById('pull');
+
+push.addEventListener('click', async function(event) {
+
+    try {
+
+        const docRef = await db.collection('students').add({
+            name: name.value, // assuming you declared name and have user name input inside it
+            grade: grade.value, //assuming you declared grade and have grade retrived by user inside it
+            pass: grade.value > 50 ? 'pass' : 'fail'
+        });
+
+        alert('Your data saved successfully');
+
+    } catch (error) {
+
+        console.error("Firebase error:", error);
+        alert("Could not save your data.");
+
+    }
+
+});
+
+get.addEventListener('click', async function(event) {
+
+    try {
+
+        const snapshot = await db.collection('students').get();
+
+        snapshot.forEach(doc => {
+
+            console.log(`Name: ${doc.data().name}
+Grade: ${doc.data().grade}
+Pass: ${doc.data().pass}`);
+
+        });
+
+    } catch (error) {
+
+        console.error("Firebase error:", error);
+        alert("Could not retrieve your data.");
+
+    }
+});
+</script>
+</body>
+</html>
