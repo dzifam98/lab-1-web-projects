@@ -45,7 +45,7 @@
         <label id="grade">Grade</label>
         <input type="number" id="grade"><br><br>
         <button id="push">Push Data</button>
-        <button id="pull">Pull Data</button>
+        <button id="get">Get Data</button>
     </form>
     
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
@@ -69,7 +69,7 @@ firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
 
 const push = document.getElementById('push');
-const pull = document.getElementById('pull');
+const get = document.getElementById('get');
 
 push.addEventListener('click', async function(event) {
 
