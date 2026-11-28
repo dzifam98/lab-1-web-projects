@@ -42,13 +42,13 @@
     <form>
         <label for="name">Name</label>
         <input type="text" id="name"><br><br>
-        <label id="grade">Grade</label>
+        <label for="grade">Grade</label>
         <input type="number" id="grade"><br><br>
         <button type="button" id="push">Push Data</button>
         <button type="button" id="get">Get Data</button>
     </form>
     
-    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
 <script>
 
@@ -76,9 +76,9 @@ push.addEventListener('click', async function(event) {
     try {
 
         const docRef = await db.collection('students').add({
-            name: name.value, // assuming you declared name and have user name input inside it
-            grade: grade.value, //assuming you declared grade and have grade retrived by user inside it
-            pass: grade.value > 50 ? 'pass' : 'fail'
+            name: document.getElementById("name").value, // assuming you declared name and have user name input inside it
+            grade: document.getElementById("grade").value, //assuming you declared grade and have grade retrived by user inside it
+            pass: document.getElementById("grade").value > 50 ? 'pass' : 'fail'
         });
 
         alert('Your data saved successfully');
