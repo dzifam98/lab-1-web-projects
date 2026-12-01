@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Page</title>
+    <style>
+        h2{justify-self: center;}
+        body{
+            background-color: #f0f0f0;
+        }
+        p{
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            width: 300px;
+        }
+        /* label{
+            display: inline-block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input{
+            padding: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button{
+            padding: 10px 15px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 4px;
+        }
+        button:hover{
+            background-color: #0056b3;
+        } */
+        </style>
+</head>
+<body>
+    <h2 id="studentName"></h2>
+<p>Grade: <span id="studentGrade"></span></p>
+
+<!-- <h3>Test Your Input</h3>
+
+<textarea id="studentInput" rows="3" cols="50"
+    placeholder="Enter something here"></textarea>
+
+<button type="button" id="showInput">Display Input</button>
+
+<div id="output"></div> -->
+
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script>
+// Firebase configuration
+const firebaseConfig = {
+    apiKey: "AIzaSyBMjAFl-1JBjTAwcZxi8apHgqz1Mo5N_SM",
+
+  authDomain: "projecta-bbd22.firebaseapp.com",
+
+  projectId: "projecta-bbd22",
+
+  storageBucket: "projecta-bbd22.firebasestorage.app",
+
+  messagingSenderId: "1048038147610",
+
+  appId: "1:1048038147610:web:3ac52e13c7e1dda7e1f3a3"
+
+};
+
+// Connect to Firebase
+firebase.initializeApp(firebaseConfig);
+
+// Connect to Firestore
+const db = firebase.firestore();
+const auth = firebase.auth()
+
+// document.getElementById("showInput").addEventListener("click", function() {
+
+//     const input = document.getElementById("studentInput").value;
+
+//     document.getElementById("output").textContent = input;
+//     // As opposed to "innerHTML"
+
+// });
+
+auth.onAuthStateChanged(async function(user) {
+
+    if (user === null) {
+        window.location.href = "signin.html";
+        return;
+    }
+   
+    try {
+        const snapshot = await db.collection("students")
+                                 .doc(user.uid)
+                                 .get();
+
+        if (snapshot.exists) {
+            document.getElementById("studentName")
+                .textContent = snapshot.data().name;
+
+            document.getElementById("studentGrade")
+                .textContent = snapshot.data().grade;
+        } else {
+            console.log("Student record not found.");
+        }
+
+    } catch (error) {
+        console.error(error);
+    }
+});
+</script>
+</body>
+</html>
